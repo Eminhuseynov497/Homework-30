@@ -1,0 +1,24 @@
+<template>
+    <lightning-card title="Counter Debug">
+        <div class="slds-p-around_medium">
+            
+            <lightning-input 
+                type="number" 
+                label="Increment Value"
+                value={increment}
+                onchange={handleIncrementChange}>
+            </lightning-input>
+
+            <lightning-button 
+                label="+"
+                onclick={handleAdd}
+                class="slds-m-top_small">
+            </lightning-button>
+
+            <p class="slds-m-top_medium">
+                Counter: {counter}
+            </p>
+
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,35 @@
+<template>
+    <lightning-card title="Lazy Account Details">
+        <div class="slds-p-around_medium">
+
+            <!-- Load Button -->
+            <template if:false={account}>
+                <lightning-button 
+                    label="Load Details"
+                    onclick={handleLoad}>
+                </lightning-button>
+            </template>
+
+            <!-- Spinner -->
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+
+            <!-- Account Data -->
+            <template if:true={account}>
+                <p><strong>Name:</strong> {account.Name}</p>
+                <p><strong>Industry:</strong> {account.Industry}</p>
+                <p><strong>Revenue:</strong> {account.AnnualRevenue}</p>
+                <p><strong>Phone:</strong> {account.Phone}</p>
+
+                <!-- Optional: allow re-click (uses cache) -->
+                <lightning-button 
+                    label="Reload (from cache)"
+                    onclick={handleLoad}
+                    class="slds-m-top_small">
+                </lightning-button>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
